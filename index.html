@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ludo Champion</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#101827;
+ color:white;
+}
+header{
+ background:#172b46;
+ padding:22px;
+ text-align:center;
+ border-bottom:3px solid #f5b82e;
+}
+header h1{color:#ffc83d;margin:0}
+header p{color:#d4e1ef}
+.container{
+ max-width:900px;
+ margin:30px auto;
+ padding:15px;
+}
+.card{
+ background:#1c2d45;
+ padding:25px;
+ border-radius:15px;
+ text-align:center;
+ margin-bottom:20px;
+}
+button{
+ background:#ffc83d;
+ color:#172033;
+ border:0;
+ padding:13px 22px;
+ border-radius:8px;
+ font-weight:bold;
+ cursor:pointer;
+ margin:6px;
+}
+button:hover{background:#ffdc75}
+input{
+ padding:12px;
+ width:90%;
+ max-width:300px;
+ border-radius:7px;
+ border:0;
+ margin:8px;
+}
+.board{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:5px;
+ max-width:350px;
+ margin:20px auto;
+ background:white;
+ padding:8px;
+ border-radius:10px;
+}
+.cell{
+ height:95px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:30px;
+ border-radius:7px;
+}
+.red{background:#f05b58}
+.green{background:#36bd78}
+.yellow{background:#f6d34b}
+.blue{background:#478df0}
+.white{background:#e9edf3;color:#172033}
+footer{text-align:center;padding:25px;color:#aebbd0}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🏆 LUDO CHAMPION</h1>
+<p>Play • Compete • Win</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>স্বাগতম Ludo Champion-এ</h2>
+<p>অনলাইন লুডো প্রতিযোগিতায় অংশগ্রহণ করুন।</p>
+<button onclick="showGame()">খেলা শুরু করুন</button>
+</div>
+
+<div class="card">
+<h2>👤 Player Login</h2>
+<input type="text" placeholder="আপনার নাম">
+<br>
+<button onclick="login()">Login</button>
+<p id="loginMsg"></p>
+</div>
+
+<div class="card" id="game">
+<h2>🎲 Ludo Game Board</h2>
+<div class="board">
+<div class="cell red">🔴</div>
+<div class="cell white">⬜</div>
+<div class="cell green">🟢</div>
+<div class="cell white">⬜</div>
+<div class="cell yellow">🏆</div>
+<div class="cell white">⬜</div>
+<div class="cell blue">🔵</div>
+<div class="cell white">⬜</div>
+<div class="cell yellow">🟡</div>
+</div>
+<p>লুডো গেমের প্রাথমিক বোর্ড ডিজাইন</p>
+<button onclick="rollDice()">🎲 Dice Roll</button>
+<h2 id="dice">?</h2>
+</div>
+
+<div class="card">
+<h2>🏅 Tournament</h2>
+<p>বিনামূল্যে প্রতিযোগিতায় অংশগ্রহণ করুন।</p>
+<button onclick="alert('Tournament feature coming soon!')">
+Join Tournament
+</button>
+</div>
+
+</div>
+
+<footer>
+© 2026 Ludo Champion | All Rights Reserved
+</footer>
+
+<script>
+function login(){
+ let name=document.querySelector('input').value;
+ document.getElementById('loginMsg').innerText=
+ name ? 'স্বাগতম '+name+'!' : 'আপনার নাম লিখুন।';
+}
+function showGame(){
+ document.getElementById('game').scrollIntoView({behavior:'smooth'});
+}
+function rollDice(){
+ document.getElementById('dice').innerText=
+ Math.floor(Math.random()*6)+1;
+}
+</script>
+
+</body>
+</html>
